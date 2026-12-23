@@ -22,7 +22,7 @@ export const PROFILE = {
   brand: `<${BRAND_NAME} />`,
   role: 'Desenvolvedor Full Stack | Engenharia de Computação (UFS)',
   location: 'Aracaju / SE, Brasil',
-  availability: 'Aberto a oportunidades em Full Stack',
+  availability: 'Aberto a oportunidades',
   email: 'edvaldodossantos737@gmail.com',
   phone: '(79) 99638-7985',
   whatsappUrl: 'https://wa.me/5579996387985',
