@@ -1,6 +1,7 @@
 import { ArrowDownRight, Download} from 'lucide-react';
 import { PROFILE } from '../data/portifolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import { scrollToSection } from '../utils/scrollToSection';
 
 export function Hero() {
   return (
@@ -16,9 +17,9 @@ export function Hero() {
         escaláveis — da documentação técnica à entrega em produção.
       </p>
       <div className="btn-row">
-        <a href="#projetos" className="btn btn-primary">
+        <button type="button" className="btn btn-primary" onClick={() => scrollToSection('projetos')}>
           Ver Projetos <ArrowDownRight size={16} />
-        </a>
+        </button>
         <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="btn">
           <GithubIcon size={16} /> GitHub
         </a>
