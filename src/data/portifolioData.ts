@@ -14,16 +14,21 @@ export interface ProjectItem {
   decisions: string[];
 }
 
+const BRAND_NAME = 'edJrSts';
+
 export const PROFILE = {
   name: 'Edvaldo dos Santos',
-  brand: '<edJrSts />',
-  role: 'Estagiário em Desenvolvimento Full Stack | Engenharia de Computação (UFS)',
-  location: 'Aracaju / Sergipe, Brasil',
-  availability: 'Disponível para oportunidades como Desenvolvedor',
-  githubUrl: 'https://github.com/edJrSts',
-  githubHandle: '@edJrSts',
+  brandName: BRAND_NAME,
+  brand: `<${BRAND_NAME} />`,
+  role: 'Desenvolvedor Full Stack | Engenharia de Computação (UFS)',
+  location: 'Aracaju / SE, Brasil',
+  availability: 'Aberto a oportunidades em Full Stack',
+  email: 'edvaldodossantos737@gmail.com',
+  phone: '(79) 99638-7985',
+  whatsappUrl: 'https://wa.me/5579996387985',
+  githubUrl: `https://github.com/${BRAND_NAME}`,
+  githubHandle: `@${BRAND_NAME}`,
   linkedinUrl: 'https://linkedin.com/in/edvaldo-dos-santos-7062a5217',
-  email: 'edvaldodossantos737@gmail.com', 
   cvUrl: '/Edvaldo_CV.pdf',
 };
 
@@ -31,33 +36,43 @@ export const HIGHLIGHTS = [
   { label: 'Foco', value: 'Full Stack, Arquitetura & Automação' },
   { label: 'Base', value: 'Aracaju / SE — Eng. de Computação (UFS)' },
   { label: 'Atuação atual', value: 'SEBRAE-SE & SofTeam' },
-  { label: 'Diferencial', value: 'Ciclo completo (Docs, Código e CI/CD)' },
+  { label: 'Diferencial', value: 'Ciclo completo (Docs, Código e Qualidade)' },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'transfereobras',
-    title: 'TransfereObras',
+    title: 'Sistema Transfere Obras',
     shortDescription:
-      'Sistema web de gestão de obras públicas municipais focado na centralização de dados e monitoramento do andamento das obras.',
-    status: 'Concluído (POC I e II — UFS)',
+      'Sistema web para gestão de obras públicas municipais, centralizando a coleta e validação de dados e o monitoramento do andamento das obras.',
+    status: 'Concluído (POC I e II · UFS)',
     featured: true,
     categories: ['Full Stack', 'Arquitetura'],
-    stack: ['.NET 10', 'C#', 'FastEndpoints', 'PostgreSQL', 'React 19', 'TypeScript', 'Vite', 'Docker', 'GitHub Actions'],
+    stack: [
+      '.NET 10',
+      'C#',
+      'FastEndpoints',
+      'Entity Framework Core',
+      'PostgreSQL',
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Docker Compose',
+    ],
     overview:
-      'Aplicação desenvolvida de ponta a ponta na disciplina Prática Orientada à Computação I e II (UFS) para substituir controles manuais em planilhas na gestão de obras públicas municipais.',
+      'Construção de ponta a ponta nas disciplinas de Prática Orientada em Computação I e II (UFS, 2026) de um sistema web para gestão de obras públicas municipais, focado no fluxo colaborativo de coleta e validação de dados para centralizar as informações e monitorar o andamento das obras.',
     problem:
       'Retrabalho, perda de prazos e falta de rastreabilidade na coleta e acompanhamento documental de obras junto às secretarias municipais.',
     architecture: [
-      'Back-end em .NET 10 organizado em Vertical Slices com FastEndpoints (padrão REPR).',
-      'Padronização de respostas com Result Pattern e persistência em PostgreSQL via Entity Framework Core.',
-      'Front-end SPA em React 19, Vite e TypeScript.',
-      'Orquestração com Docker Compose e pipeline de CI/CD via GitHub Actions + GHCR em ambientes isolados.',
+      'Back-end em .NET 10 com arquitetura Vertical Slices e FastEndpoints (padrão REPR).',
+      'Result Pattern para padronização das respostas da API e persistência em PostgreSQL via Entity Framework Core.',
+      'Interface Single Page Application (SPA) em React 19, Vite e TypeScript.',
+      'Orquestração da infraestrutura de implantação com Docker Compose.',
+      'Documento de Modelo Arquitetural conforme a norma ISO/IEC/IEEE 42010:2011, com ADRs estruturais e de persistência.',
     ],
     decisions: [
-      'Adoção do FastEndpoints em vez de MVC tradicional para maior coesão e performance.',
-      'Relacionamentos direcionais no EF Core para evitar Shadow Properties e conflitos em migrações.',
-      'Documentação arquitetural seguindo a norma ISO/IEC/IEEE 42010:2011 com ADRs.',
+      'Escolha do FastEndpoints (REPR) e Vertical Slices para organizar o back-end por funcionalidade.',
+      'Padronização das respostas com Result Pattern e registro de decisões em ADRs para rastreabilidade arquitetural.',
     ],
   },
   {
@@ -67,14 +82,15 @@ export const PROJECTS: ProjectItem[] = [
       'Automação robótica para coleta e verificação de prestações de contas de viagens pendentes, enviando alertas automatizados por e-mail aos solicitantes.',
     status: 'Em produção (SEBRAE-SE)',
     categories: ['Automação & IA'],
-    stack: ['Python', 'Playwright', 'Automação de E-mail'],
+    stack: ['Python', 'Playwright', 'RPA', 'Automação de E-mail'],
     overview:
-      'Robô em produção no SEBRAE-SE responsável por monitorar periodicamente pendências de prestação de contas de viagens e notificar automaticamente os envolvidos.',
+      'Automação RPA em produção no SEBRAE-SE para coleta e verificação de prestações de contas de viagens, identificando pendências, enviando alertas automáticos aos solicitantes e gerando um relatório diário para a equipe responsável.',
     problem:
       'Verificação manual recorrente e risco de atraso no envio de cobranças de prestação de contas.',
     architecture: [
-      'Script em Python utilizando Playwright para navegação, coleta e validação das pendências.',
-      'Processamento das regras de negócio e disparo automático de alertas por e-mail aos solicitantes.',
+      'Script em Python com Playwright para navegação, coleta e validação das pendências.',
+      'Disparo automático de alertas por e-mail aos solicitantes.',
+      'Envio de relatório diário à equipe responsável pela gestão das prestações de contas.',
     ],
     decisions: [
       'Escolha do Playwright pela estabilidade em interações com interfaces web modernas e facilidade de manutenção.',
@@ -89,11 +105,11 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['Full Stack', 'Automação & IA'],
     stack: ['React', 'C#/.NET', 'n8n', 'Active Directory', 'APIs REST'],
     overview:
-      'Diretório corporativo com gestão centralizada de contatos institucionais e sessão administrativa para manutenção de registros.',
+      'Nova Lista Telefônica corporativa do SEBRAE-SE com gestão centralizada de contatos institucionais e painel administrativo para manutenção dos registros.',
     problem:
       'Desatualização frequente de ramais e colaboradores desligados no diretório interno.',
     architecture: [
-      'Interface web em React integrada a back-end em C#/.NET.',
+      'Interface web com painel administrativo integrada a back-end em C#/.NET.',
       'Fluxo automatizado no n8n consultando o Active Directory para atualizar o status (ativo/inativo) dos usuários.',
     ],
     decisions: [
@@ -104,17 +120,17 @@ export const PROJECTS: ProjectItem[] = [
     id: 'sistema-chamados',
     title: 'Sistema Integrado de Chamados',
     shortDescription:
-      'Sistema para geração automatizada de chamados via chat integrado a agente de IA, demonstrando arquitetura orientada a eventos com webhooks e orquestração de fluxos.',
-    status: 'Protótipo entregue (não implantado em produção)',
+      'Sistema para geração automatizada de chamados via chat integrado a agente de IA, com orquestração de fluxos por webhooks e n8n.',
+    status: 'Desenvolvido (SEBRAE-SE)',
     categories: ['Full Stack', 'Automação & IA', 'Arquitetura'],
     stack: ['React', 'C#', 'n8n', 'Agente de IA', 'Webhooks', 'APIs REST'],
     overview:
-      'Solução de atendimento desenvolvida para automatizar a abertura de chamados a partir de conversas em chat.',
+      'Sistema desenvolvido no SEBRAE-SE para automatizar a abertura de chamados a partir de conversas em chat, integrado a um agente de IA.',
     problem:
       'Reduzir o esforço manual de triagem e registro de solicitações internas.',
     architecture: [
       'Front-end em React conectado à API em C#.',
-      'Orquestração de eventos via webhooks e n8n integrando um agente de IA ao fluxo de abertura de chamados.',
+      'Orquestração dos fluxos de atendimento com n8n, APIs REST e webhooks integrando o agente de IA.',
     ],
     decisions: [
       'Uso de webhooks e n8n para desacoplar o processamento de IA do núcleo da aplicação.',
@@ -124,40 +140,40 @@ export const PROJECTS: ProjectItem[] = [
     id: 'softools',
     title: 'Softools',
     shortDescription:
-      'Plataforma web desenvolvida na SofTeam com foco em arquitetura multi-tenant, microsserviços e CQRS.',
-    status: 'SofTeam',
+      'Plataforma corporativa para gestão operacional de empresas e startups, com módulos integrados e arquitetura multi-tenant.',
+    status: 'Em desenvolvimento (SofTeam · UFS)',
     categories: ['Full Stack', 'Arquitetura'],
-    stack: ['C#/.NET', 'React', 'TypeScript', 'Multi-tenant', 'CQRS'],
+    stack: ['C#/.NET', 'React', 'TypeScript', 'Multi-tenant', 'APIs REST'],
     overview:
-      'Atuação no desenvolvimento Full Stack da plataforma Softools dentro da empresa júnior SofTeam (UFS).',
+      'Atuação Full Stack no desenvolvimento da Softools, plataforma corporativa para gestão operacional de empresas e startups na SofTeam (Empresa Júnior da UFS).',
     problem:
-      'Necessidade de escalar e organizar funcionalidades em uma base compartilhada por múltiplos clientes/projetos.',
+      'Organizar módulos integrados de gestão de projetos, equipes, membros e documentos em uma base compartilhada por múltiplas organizações.',
     architecture: [
-      'Separação de responsabilidades aplicando CQRS em arquitetura multi-tenant e microsserviços.',
-      'Front-end em React com TypeScript consumindo APIs REST em C#/.NET.',
+      'Implementação Full Stack de módulos integrados para gestão de projetos, equipes, membros e documentos.',
+      'Exploração de arquitetura multi-tenant com front-end em React/TypeScript e APIs em C#/.NET.',
     ],
     decisions: [
-      'Uso de CQRS para desacoplar operações de leitura e escrita e manter a evolução do domínio mais previsível.',
+      'Uso de arquitetura multi-tenant para atender múltiplas organizações com uma base de código compartilhada.',
     ],
   },
   {
     id: 'afirmativo-qa',
     title: 'Sistema AFIRMAtivo — QA',
     shortDescription:
-      'Atuação cruzada como equipe de Garantia de Qualidade (QA) na disciplina POC II (UFS), estruturando testes exploratórios e padronização de issues.',
-    status: 'QA Externo (POC II — UFS)',
+      'Atuação cruzada em Garantia de Qualidade (QA) na UFS (2026), estruturando Session-Based Testing, exploratory charters e padronização de issues.',
+    status: 'QA Externo (POC II · UFS)',
     categories: ['QA'],
-    stack: ['Session-Based Testing', 'Exploratory Charters', 'GitHub Issues', 'QA'],
+    stack: ['Session-Based Testing', 'Testes Exploratórios', 'GitHub Issues', 'QA'],
     overview:
-      'Validação externa do sistema AFIRMAtivo desenvolvido por outra equipe na UFS, simulando o ciclo de revisão e qualidade entre times.',
+      'Atuação cruzada em Garantia de Qualidade (QA) na disciplina de Prática Orientada em Computação II (UFS, 2026), validando e testando um software desenvolvido por equipe terceira para garantir a qualidade técnica e a estabilidade das entregas.',
     problem:
-      'Garantir cobertura de cenários críticos, clareza na reprodução de falhas e rastreabilidade das correções antes da entrega.',
+      'Validar regras de negócio complexas e garantir clareza na reprodução de falhas antes da entrega.',
     architecture: [
-      'Definição de módulos de Session-Based Testing e Exploratory Charters focados em gestão de usuários e fluxos centrais.',
-      'Padronização de templates de issues no GitHub para bugs e melhorias.',
+      'Estruturação de Session-Based Testing e execução de exploratory charters.',
+      'Criação de templates padronizados para abertura de issues e relatórios de defeitos no GitHub.',
     ],
     decisions: [
-      'Separação entre investigação exploratória e registro estruturado de evidências para acelerar o triaging do time de desenvolvimento.',
+      'Separação entre investigação exploratória e registro estruturado de evidências para acelerar o triaging da equipe desenvolvedora.',
     ],
   },
 ];
@@ -165,23 +181,39 @@ export const PROJECTS: ProjectItem[] = [
 export const STACK_GROUPS = [
   {
     title: 'Front-end',
-    items: ['React', 'TypeScript', 'Vite', 'Material-UI', 'CSS3 (Variáveis)'],
+    items: ['HTML', 'CSS', 'TypeScript', 'React', 'Next.js', 'Vite'],
   },
   {
     title: 'Back-end',
-    items: ['C#', '.NET', 'FastEndpoints', 'Entity Framework Core', 'APIs REST'],
+    items: ['C', 'C#/.NET', 'Python', 'Java', 'Spring Boot', 'APIs REST'],
+  },
+  {
+    title: 'Frameworks & ORM',
+    items: ['.NET 10', 'Entity Framework Core', 'FastEndpoints'],
+  },
+  {
+    title: 'Banco de Dados',
+    items: ['PostgreSQL', 'MySQL', 'SQL Server'],
+  },
+  {
+    title: 'DevOps & Infraestrutura',
+    items: ['Docker', 'RabbitMQ', 'Git', 'GitHub', 'GitLab', 'Linux'],
   },
   {
     title: 'Automação & Integração',
-    items: ['Python', 'Playwright', 'n8n', 'Webhooks', 'IA'],
+    items: ['Python (Playwright)', 'n8n', 'RPA', 'Webhooks'],
   },
   {
-    title: 'Banco de Dados & DevOps',
-    items: ['PostgreSQL', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions'],
+    title: 'Arquitetura',
+    items: ['Microsserviços', 'Multi-tenant', 'Vertical Slices'],
   },
   {
-    title: 'Qualidade & Arquitetura',
-    items: ['Session-Based Testing', 'Vertical Slices', 'Multitenancy'],
+    title: 'Qualidade (QA)',
+    items: ['Session-Based Testing', 'Testes Exploratórios', 'GitHub Issues'],
+  },
+  {
+    title: 'Idiomas',
+    items: ['Português (Nativo)', 'Inglês (Básico)'],
   },
 ];
 
@@ -189,22 +221,22 @@ export const TIMELINE = [
   {
     org: 'SEBRAE-SE',
     role: 'Estagiário em Desenvolvimento',
-    period: '02/2025 – Atual',
-    description:
-      'Desenvolvimento e manutenção de aplicações web, APIs, RPA em Python/Playwright em produção e integrações com n8n e IA.',
-  },
-  {
-    org: 'SofTeam',
-    role: 'Assessor de Projetos / Desenvolvedor Full Stack',
     period: '05/2025 – Atual',
     description:
-      'Desenvolvimento na plataforma Softools, documentação técnica e aplicação de boas práticas de engenharia de software.',
+      'Desenvolvimento da Lista Telefônica corporativa, automação RPA em Python/Playwright com relatório diário, sistema de chamados com agente de IA via n8n e manutenção de aplicações existentes.',
+  },
+  {
+    org: 'SofTeam (Empresa Júnior UFS)',
+    role: 'Assessor de Projetos (Desenvolvedor Full Stack)',
+    period: '01/2025 – Atual',
+    description:
+      'Desenvolvimento Full Stack da Softools (módulos de projetos, equipes, membros e documentos em arquitetura multi-tenant) e da Landing Page institucional da SofTeam.',
   },
   {
     org: 'Universidade Federal de Sergipe (UFS)',
     role: 'Graduação em Engenharia de Computação',
     period: '07/2022 – Em andamento',
     description:
-      'Projetos práticos em POC I e II (TransfereObras e atuação em QA no sistema AFIRMAtivo).',
+      'Projetos acadêmicos em Prática Orientada em Computação I e II (2026): Sistema Transfere Obras (arquitetura e desenvolvimento Full Stack) e atuação cruzada em QA no Sistema AFIRMAtivo (POC II).',
   },
 ];

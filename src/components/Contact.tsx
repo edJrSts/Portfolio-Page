@@ -1,4 +1,4 @@
-import { Check, Copy, Mail } from 'lucide-react';
+import { Check, Copy, Mail, Phone } from 'lucide-react';
 import { PROFILE } from '../data/portifolioData';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
@@ -24,6 +24,15 @@ export function Contact({ copied, onCopyEmail }: ContactProps) {
             {copied ? <Check size={16} /> : <Copy size={16} />}
             {copied ? 'E-mail copiado!' : 'Copiar e-mail'}
           </button>
+          <a
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Conversar no WhatsApp"
+            className="btn"
+          >
+            <Phone size={16} /> {PROFILE.phone}
+          </a>
           <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="btn">
             <GithubIcon size={16} /> {PROFILE.githubHandle}
           </a>
