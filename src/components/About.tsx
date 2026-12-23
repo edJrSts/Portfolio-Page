@@ -1,3 +1,4 @@
+import { Carousel } from './Carousel';
 import { HIGHLIGHTS } from '../data/portifolioData';
 
 export function About() {
@@ -10,7 +11,8 @@ export function About() {
           <p>
             Sou <strong>Edvaldo dos Santos</strong>, estudante de Engenharia de Computação na
             Universidade Federal de Sergipe (UFS) e estagiário em desenvolvimento de software no{' '}
-            <strong>SEBRAE-SE</strong>. Foco meu trabalho em construir soluções web de ponta a
+            <strong>SEBRAE-SE</strong> e na <strong>SofTeam</strong> (Empresa Júnior da UFS). Foco
+            meu trabalho em construir soluções web de ponta a
             ponta — da modelagem arquitetural e back-end em C#/.NET até interfaces em
             React/TypeScript, automações corporativas e garantia de qualidade (QA).
           </p>
@@ -21,14 +23,14 @@ export function About() {
             fluxos críticos em equipe.
           </p>
         </div>
-        <div className="highlights-grid">
+        <Carousel className="highlights-grid" label="Destaques do perfil">
           {HIGHLIGHTS.map((item) => (
             <div key={item.label} className="card">
               <div className="card-label">{item.label}</div>
               <div className="card-value">{item.value}</div>
             </div>
           ))}
-        </div>
+        </Carousel>
       </div>
     </section>
   );

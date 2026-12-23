@@ -94,7 +94,13 @@ a {
 
 button {
   font-family: inherit;
+  color: inherit;
   cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 ul {
@@ -114,6 +120,7 @@ ul {
 .section {
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
   border-top: 1px solid var(--border);
+  scroll-margin-top: 4rem;
 }
 
 .section-label {
@@ -166,6 +173,9 @@ ul {
 }
 
 .brand {
+  background: none;
+  border: 0;
+  padding: 0;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1.05rem;
@@ -189,16 +199,18 @@ ul {
   gap: clamp(1rem, 2.5vw, 2rem);
 }
 
-.nav a {
+.nav button {
   position: relative;
-  padding-block: 0.2rem;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
-.nav a::after {
+.nav button::after {
   content: '';
   position: absolute;
   left: 0;
@@ -209,15 +221,15 @@ ul {
   transition: width 0.2s ease;
 }
 
-.nav a:hover {
+.nav button:hover {
   color: var(--accent);
 }
 
-.nav a:hover::after {
+.nav button:hover::after {
   width: 100%;
 }
 
-.theme-btn {
+.icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -234,10 +246,14 @@ ul {
     transform 0.2s ease;
 }
 
-.theme-btn:hover {
+.icon-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
   transform: translateY(-1px);
+}
+
+.menu-btn {
+  display: none;
 }
 
 /* ==========================================================================
@@ -388,6 +404,7 @@ ul {
 .availability-badge {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -447,10 +464,9 @@ ul {
    Sobre (About)
    ========================================================================== */
 .about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 2.5rem;
-  align-items: start;
   margin-top: 1.5rem;
 }
 
@@ -460,7 +476,10 @@ ul {
   gap: 1rem;
   color: var(--text-muted);
   font-size: 1rem;
-  max-width: 72ch;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  text-wrap: pretty;
 }
 
 .about-text strong {
@@ -469,8 +488,17 @@ ul {
 
 .highlights-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
+}
+
+#sobre .highlights-grid .card {
+  padding: 1.15rem;
+}
+
+#sobre .card-value {
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
@@ -522,8 +550,6 @@ ul {
   display: flex;
   flex-direction: column;
   text-align: left;
-  width: 100%;
-  height: 100%;
   color: inherit;
 }
 
@@ -727,9 +753,10 @@ ul {
 /* ==========================================================================
    Responsividade
    ========================================================================== */
-@media (max-width: 960px) {
-  .about-grid {
-    grid-template-columns: 1fr;
+@media (min-width: 1280px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
   }
 
   .project-card.featured {
@@ -737,13 +764,43 @@ ul {
   }
 }
 
+@media (max-width: 960px) {
+  .project-card.featured {
+    grid-column: span 1;
+  }
+}
+
 @media (max-width: 640px) {
-  .nav {
-    display: none;
+  .menu-btn {
+    display: inline-flex;
   }
 
-  .highlights-grid {
-    grid-template-columns: 1fr;
+  .nav {
+    display: none;
+    position: absolute;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 1rem;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav button {
+    padding-block: 0.65rem;
+    text-align: left;
+  }
+
+  .nav button::after {
+    display: none;
   }
 
   .projects-grid {
@@ -752,5 +809,114 @@ ul {
 
   .modal-content {
     padding: 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   Carrosséis (telas menores)
+   ========================================================================== */
+.carousel {
+  position: relative;
+}
+
+.carousel-arrow {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 960px) {
+  .carousel-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-track > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  #sobre .carousel-track > * {
+    flex-basis: 32%;
+  }
+
+  .carousel-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 1.85rem;
+    height: 1.85rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--header-bg);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--text-muted);
+    opacity: 0.75;
+    transition:
+      opacity 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .carousel-arrow:hover {
+    opacity: 1;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .carousel-arrow-prev {
+    left: -0.6rem;
+  }
+
+  .carousel-arrow-next {
+    right: -0.6rem;
+  }
+
+  .carousel-arrow:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .carousel[data-can-next='true']::after,
+  .carousel[data-can-prev='true']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0.5rem;
+    width: 2.5rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .carousel[data-can-next='true']::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg), transparent);
+  }
+
+  .carousel[data-can-prev='true']::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg), transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  #sobre .carousel-track > * {
+    flex-basis: 72%;
   }
 }

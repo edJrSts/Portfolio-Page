@@ -1,3 +1,4 @@
+import { Carousel } from './Carousel';
 import { STACK_GROUPS } from '../data/portifolioData';
 
 export function StackSection() {
@@ -5,7 +6,7 @@ export function StackSection() {
     <section id="stack" className="section">
       <p className="section-label">Stack & Ferramentas</p>
       <h2 className="section-title">Tecnologias organizadas por domínio</h2>
-      <div className="stack-grid">
+      <Carousel className="stack-grid" label="Grupos de tecnologias">
         {STACK_GROUPS.map((group) => (
           <div key={group.title} className="card">
             <h3 style={{ marginBottom: '0.85rem', fontSize: '1.02rem' }}>{group.title}</h3>
@@ -18,7 +19,7 @@ export function StackSection() {
             </div>
           </div>
         ))}
-      </div>
+      </Carousel>
     </section>
   );
 }

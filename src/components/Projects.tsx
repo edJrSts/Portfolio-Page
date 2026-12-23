@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react';
+import { Carousel } from './Carousel';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/portifolioData';
 
 const CATEGORIES: ProjectCategory[] = ['Todos', 'Full Stack', 'Automação & IA', 'Arquitetura', 'QA'];
@@ -37,7 +38,7 @@ export function Projects({ category, onCategoryChange, onSelectProject }: Projec
         ))}
       </div>
 
-      <div className="projects-grid">
+      <Carousel className="projects-grid" label="Projetos" resetKey={category}>
         {filteredProjects.map((project) => (
           <button
             key={project.id}
@@ -49,7 +50,7 @@ export function Projects({ category, onCategoryChange, onSelectProject }: Projec
               <span className={`badge ${project.featured ? 'badge-accent' : ''}`}>
                 {project.status}
               </span>
-              <ExternalLink size={16} color="var(--text-muted)" />
+              <ExternalLink size={16} color="var(--text-muted)" aria-hidden="true" />
             </div>
             <h3>{project.title}</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
@@ -64,7 +65,7 @@ export function Projects({ category, onCategoryChange, onSelectProject }: Projec
             </div>
           </button>
         ))}
-      </div>
+      </Carousel>
     </section>
   );
 }
